@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "version": "1.0",
+    "thesis_alignment": "Tabla 3.1",
+    "defaultHash": { "did": "sha3-256", "vc": "sha3-512" },
+    "notes": [
+      "Buckets L1/L3/L5 según Tabla 3.1.",
+      "ECC clásico: P-256 (L1), P-384 (L3), P-521 (L5).",
+      "PQC principal NIST: ML-DSA-44 (L1), ML-DSA-65 (L3), ML-DSA-87 (L5).",
+      "PQC alternativos NIST: FN-DSA-512 + SLH-DSA-128 (L1), SLH-DSA-192 (L3), FN-DSA-1024 + SLH-DSA-256 (L5).",
+      "Híbrido (firma dual): ECC + (ML-DSA o FN-DSA o SLH-DSA) según el bucket."
+    ]
+  },
+
+  "levels": ["L1", "L3", "L5"],
+  "modes": ["ECC", "PQC_PRINCIPAL", "PQC_ALTERNATIVO", "HYB"],
+
+  "suites": [
+   
+    {
+      "suiteId": "ECC_L1_P256",
+      "label": "L1 | ECC P-256",
+      "level": "L1",
+      "mode": "ECC",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-256" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_PRINCIPAL_L1_MLDSA44",
+      "label": "L1 | ML-DSA-44 (principal)",
+      "level": "L1",
+      "mode": "PQC_PRINCIPAL",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-44" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L1_FNDSA512",
+      "label": "L1 | FN-DSA-512 (alternativo)",
+      "level": "L1",
+      "mode": "PQC_ALTERNATIVO",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "FN-DSA", "params": "FN-DSA-512" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L1_SLHDSA128",
+      "label": "L1 | SLH-DSA-128 (alternativo)",
+      "level": "L1",
+      "mode": "PQC_ALTERNATIVO",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "SLH-DSA", "params": "SLH-DSA-128" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L1_P256_MLDSA44",
+      "label": "L1 | Híbrido P-256 + ML-DSA-44",
+      "level": "L1",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-256" },
+      "sigB": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-44" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L1_P256_FNDSA512",
+      "label": "L1 | Híbrido P-256 + FN-DSA-512",
+      "level": "L1",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-256" },
+      "sigB": { "family": "PQC", "alg": "FN-DSA", "params": "FN-DSA-512" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L1_P256_SLHDSA128",
+      "label": "L1 | Híbrido P-256 + SLH-DSA-128",
+      "level": "L1",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-256" },
+      "sigB": { "family": "PQC", "alg": "SLH-DSA", "params": "SLH-DSA-128" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+  
+
+    {
+      "suiteId": "ECC_L3_P384",
+      "label": "L3 | ECC P-384",
+      "level": "L3",
+      "mode": "ECC",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-384" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_PRINCIPAL_L3_MLDSA65",
+      "label": "L3 | ML-DSA-65 (principal)",
+      "level": "L3",
+      "mode": "PQC_PRINCIPAL",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-65" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L3_SLHDSA192",
+      "label": "L3 | SLH-DSA-192 (alternativo)",
+      "level": "L3",
+      "mode": "PQC_ALTERNATIVO",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "SLH-DSA", "params": "SLH-DSA-192" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L3_FNDSA_NA",
+      "label": "L3 | FN-DSA (N/A)",
+      "level": "L3",
+      "mode": "PQC_ALTERNATIVO",
+      "available": false,
+      "reasonNA": "Tabla 3.1 no define FN-DSA para L3 (Falcon no tiene parámetro equivalente en L3).",
+      "sigA": { "family": "PQC", "alg": "FN-DSA", "params": null },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L3_P384_MLDSA65",
+      "label": "L3 | Híbrido P-384 + ML-DSA-65",
+      "level": "L3",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-384" },
+      "sigB": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-65" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L3_P384_SLHDSA192",
+      "label": "L3 | Híbrido P-384 + SLH-DSA-192",
+      "level": "L3",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-384" },
+      "sigB": { "family": "PQC", "alg": "SLH-DSA", "params": "SLH-DSA-192" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L3_P384_FNDSA_NA",
+      "label": "L3 | Híbrido P-384 + FN-DSA (N/A)",
+      "level": "L3",
+      "mode": "HYB",
+      "available": false,
+      "reasonNA": "Diseño: HYB_ECC+FALCON_L3 marcado como N/A para mantener rigor (no existe FN-DSA L3 en Tabla 3.1).",
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-384" },
+      "sigB": { "family": "PQC", "alg": "FN-DSA", "params": null },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+
+
+    {
+      "suiteId": "ECC_L5_P521",
+      "label": "L5 | ECC P-521",
+      "level": "L5",
+      "mode": "ECC",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-521" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_PRINCIPAL_L5_MLDSA87",
+      "label": "L5 | ML-DSA-87 (principal)",
+      "level": "L5",
+      "mode": "PQC_PRINCIPAL",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-87" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L5_FNDSA1024",
+      "label": "L5 | FN-DSA-1024 (alternativo)",
+      "level": "L5",
+      "mode": "PQC_ALTERNATIVO",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "FN-DSA", "params": "FN-DSA-1024" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L5_SLHDSA256",
+      "label": "L5 | SLH-DSA-256 (alternativo)",
+      "level": "L5",
+      "mode": "PQC_ALTERNATIVO",
+      "available": true,
+      "sigA": { "family": "PQC", "alg": "SLH-DSA", "params": "SLH-DSA-256" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L5_P521_MLDSA87",
+      "label": "L5 | Híbrido P-521 + ML-DSA-87",
+      "level": "L5",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-521" },
+      "sigB": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-87" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L5_P521_FNDSA1024",
+      "label": "L5 | Híbrido P-521 + FN-DSA-1024",
+      "level": "L5",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-521" },
+      "sigB": { "family": "PQC", "alg": "FN-DSA", "params": "FN-DSA-1024" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L5_P521_SLHDSA256",
+      "label": "L5 | Híbrido P-521 + SLH-DSA-256",
+      "level": "L5",
+      "mode": "HYB",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-521" },
+      "sigB": { "family": "PQC", "alg": "SLH-DSA", "params": "SLH-DSA-256" },
+      "hybridProofPolicy": "dual-proof",
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    }
+  ]
+}

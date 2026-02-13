@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "version": "1.0",
+    "thesis_alignment": "Tabla 3.1",
+    "defaultHash": {
+      "did": "sha3-256",
+      "vc": "sha3-512"
+    },
+    "notes": [
+      "Buckets L1/L3/L5 segun Tabla 3.1.",
+      "ECC clasico: P-256 (L1), P-384 (L3), P-521 (L5).",
+      "PQC principal NIST (OpenSSL default): ML-DSA-44 (L1), ML-DSA-65 (L3), ML-DSA-87 (L5).",
+      "PQC alternativo NIST (OpenSSL default): SLH-DSA (SHA2) por nivel.",
+      "HYB (firma dual): ECC + (ML-DSA o SLH-DSA) segun bucket.",
+      "FN-DSA / Falcon NO aparecen en OpenSSL provider=default en este entorno; quedan como N/A hasta integrar otro provider (ej. oqs-provider/liboqs)."
+    ]
+  },
+  "levels": ["L1", "L3", "L5"],
+  "modes": ["ECC", "PQC_PRINCIPAL", "PQC_ALTERNATIVO", "HYB"],
+  "suites": [
+    {
+      "suiteId": "ECC_L1_P256",
+      "label": "L1 | ECC P-256",
+      "level": "L1",
+      "mode": "ECC",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-256" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "ECC_L3_P384",
+      "label": "L3 | ECC P-384",
+      "level": "L3",
+      "mode": "ECC",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-384" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "ECC_L5_P521",
+      "label": "L5 | ECC P-521",
+      "level": "L5",
+      "mode": "ECC",
+      "available": true,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-521" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_PRINCIPAL_L1_MLDSA44",
+      "label": "L1 | ML-DSA-44 (principal)",
+      "level": "L1",
+      "mode": "PQC_PRINCIPAL",
+      "available": false,
+      "sigA": {
+        "family": "PQC",
+        "alg": "ML-DSA",
+        "params": "ML-DSA-44",
+        "openssl": "ML-DSA-44"
+      },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "PQC_PRINCIPAL_L3_MLDSA65",
+      "label": "L3 | ML-DSA-65 (principal)",
+      "level": "L3",
+      "mode": "PQC_PRINCIPAL",
+      "available": false,
+      "sigA": {
+        "family": "PQC",
+        "alg": "ML-DSA",
+        "params": "ML-DSA-65",
+        "openssl": "ML-DSA-65"
+      },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "PQC_PRINCIPAL_L5_MLDSA87",
+      "label": "L5 | ML-DSA-87 (principal)",
+      "level": "L5",
+      "mode": "PQC_PRINCIPAL",
+      "available": false,
+      "sigA": {
+        "family": "PQC",
+        "alg": "ML-DSA",
+        "params": "ML-DSA-87",
+        "openssl": "ML-DSA-87"
+      },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L1_SLHDSA_SHA2_128s",
+      "label": "L1 | SLH-DSA-SHA2-128s (alternativo)",
+      "level": "L1",
+      "mode": "PQC_ALTERNATIVO",
+      "available": false,
+      "sigA": {
+        "family": "PQC",
+        "alg": "SLH-DSA",
+        "params": "SLH-DSA-SHA2-128s",
+        "openssl": "SLH-DSA-SHA2-128s"
+      },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "PQC_ALT_L3_SLHDSA_SHA2_192s",
+      "label": "L3 | SLH-DSA-SHA2-192s (alternativo)",
+      "level": "L3",
+      "mode": "PQC_ALTERNATIVO",
+      "available": false,
+      "sigA": {
+        "family": "PQC",
+        "alg": "SLH-DSA",
+        "params": "SLH-DSA-SHA2-192s",
+        "openssl": "SLH-DSA-SHA2-192s"
+      },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "PQC_ALT_L5_SLHDSA_SHA2_256s",
+      "label": "L5 | SLH-DSA-SHA2-256s (alternativo)",
+      "level": "L5",
+      "mode": "PQC_ALTERNATIVO",
+      "available": false,
+      "sigA": {
+        "family": "PQC",
+        "alg": "SLH-DSA",
+        "params": "SLH-DSA-SHA2-256s",
+        "openssl": "SLH-DSA-SHA2-256s"
+      },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "HYB_L1_P256_MLDSA44",
+      "label": "L1 | HYB ECDSA P-256 + ML-DSA-44",
+      "level": "L1",
+      "mode": "HYB",
+      "available": false,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-256" },
+      "sigB": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-44", "openssl": "ML-DSA-44" },
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "HYB_L3_P384_MLDSA65",
+      "label": "L3 | HYB ECDSA P-384 + ML-DSA-65",
+      "level": "L3",
+      "mode": "HYB",
+      "available": false,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-384" },
+      "sigB": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-65", "openssl": "ML-DSA-65" },
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "HYB_L5_P521_MLDSA87",
+      "label": "L5 | HYB ECDSA P-521 + ML-DSA-87",
+      "level": "L5",
+      "mode": "HYB",
+      "available": false,
+      "sigA": { "family": "ECC", "alg": "ECDSA", "curve": "P-521" },
+      "sigB": { "family": "PQC", "alg": "ML-DSA", "params": "ML-DSA-87", "openssl": "ML-DSA-87" },
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+
+    {
+      "suiteId": "PQC_ALT_L1_FNDSA512",
+      "label": "L1 | FN-DSA-512 (alternativo) [N/A: provider]",
+      "level": "L1",
+      "mode": "PQC_ALTERNATIVO",
+      "available": false,
+      "sigA": { "family": "PQC", "alg": "FN-DSA", "params": "FN-DSA-512" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    },
+    {
+      "suiteId": "PQC_ALT_L5_FNDSA1024",
+      "label": "L5 | FN-DSA-1024 (alternativo) [N/A: provider]",
+      "level": "L5",
+      "mode": "PQC_ALTERNATIVO",
+      "available": false,
+      "sigA": { "family": "PQC", "alg": "FN-DSA", "params": "FN-DSA-1024" },
+      "sigB": null,
+      "hash": { "did": "sha3-256", "vc": "sha3-512" }
+    }
+  ]
+}

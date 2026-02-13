@@ -1,0 +1,175 @@
+:root{
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+  --radius: 14px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+a{ color: inherit; }
+
+.container{
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 16px 60px 16px;
+}
+
+.header{
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.headerInner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logos{
+  height: 40px;     /* clave: pequeño, estilo “sobrio” */
+  width: auto;
+  object-fit: contain;
+}
+
+.pageTitle{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6px 16px 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.cardTitle{
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.row{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.input, select, textarea{
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  background: #fff;
+}
+
+label{
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.btn{
+  border: 1px solid var(--line);
+  background: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover{
+  background: #f9fafb;
+}
+
+.btnPrimary{
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.btnPrimary:hover{
+  background: #1d4ed8;
+}
+
+.btnDanger{
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+.btnDanger:hover{
+  background: #dc2626;
+}
+
+.pillTabs{
+  display: flex;
+  gap: 10px;
+}
+
+.pill{
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pillActive{
+  background: #e8f0ff;
+  border-color: #c7dbff;
+}
+
+.pre{
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+.error{
+  color: #b91c1c;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.footer{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: white;
+  border-top: 1px solid var(--line);
+}
+
+.footerInner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
